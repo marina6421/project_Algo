@@ -32,7 +32,7 @@ public class Task4{
             if (p[1] > maxY) maxY = p[1];
         }
 
-        // الشبكة كلها فاضية في الأول
+        
         char[][] grid = new char[maxY + 1][maxX + 1];
         for (int y = 0; y <= maxY; y++) {
             for (int x = 0; x <= maxX; x++) {
