@@ -38,7 +38,7 @@ public class Killing_Squares {
 
         BASE.put(3, Arrays.asList(
             new Coordinate(0, 3),
-            new Coordinate(1 ,4),
+            new Coordinate(0, 5),
             new Coordinate(2, 1),
             new Coordinate(2, 3),
             new Coordinate(4, 5),
