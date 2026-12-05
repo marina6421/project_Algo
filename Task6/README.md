@@ -225,6 +225,9 @@ try another size.
 
 ---
 
+### Video Link explaning the project
+https://drive.google.com/file/d/1bon2P2XanD6cdLP60rHxQ5XwrPaBUbom/view?usp=sharing
+
 ## 9. References
 
 1. Anany Levitin and Maria Levitin, *Algorithmic Puzzles*, Oxford University Press, 2011 – Puzzle 144, *Killing Squares*.
