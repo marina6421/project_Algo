@@ -24,34 +24,26 @@ Function breakAllSquares(n: int) -> removedToothpicks: (row, col)[]
     if n < 1 then
         raise error "n must be a positive integer"
 
-    // Initialize DP tables
     dp[1..max(n,3)] ← 0
     solution[1..max(n,3)] ← empty lists
 
-    // Base cases
     for m ← 1 to min(n,3) do
         dp[m] ← length(BASE[m])
         solution[m] ← BASE[m]
 
-    // 3. Fill DP tables bottom-up
     for m ← 4 to n do
 
-        // Calculate minimum number of removals
         dp[m] ← dp[m-2] + 2*m - 2
 
-        // Construct the actual solution
         solution[m] ← empty list
 
-        // Copy the smaller solution into the inner board
         for each (r,c) in solution[m-2] do
             solution[m].add((r+2, c+2))
         end for
 
-        // Add removals from the outer frame
         frame ← frameRemovals(0,m)
         solution[m].addAll(frame)
 
-    // 4. Return the solution
     removedToothpicks ← solution[n]
 
     if length(removedToothpicks) != dp[n] then
@@ -68,7 +60,6 @@ Function frameRemovals(k, m) -> (row, col)[]
     for i ← 0 to length(ring)-4 step 2 do
         out.add(sharedToothpick(ring[i], ring[i+1]))
 
-    // Special removal for the last domino
     out.add((2*k, 2*k+3))
 
     return out
@@ -96,9 +87,7 @@ Function ringCells(k, m) -> (r,c)[]
 Function sharedToothpick((r1,c1), (r2,c2)) -> (row,col)
 
     if r1 = r2 then
-        // Side-by-side cells share a vertical toothpick
         return (2*r1+1, 2*max(c1,c2))
     else
-        // Stacked cells share a horizontal toothpick
         return (2*max(r1,r2), 2*c1+1)
 

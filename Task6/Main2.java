@@ -14,7 +14,7 @@ public class Main2 {
 
     public static void main(String[] args) {
 
-        int n = 7;
+        int n = 4;
 
         // Call the algorithm
         Result result = Killing_Squares.breakAllSquaresCode(n);
